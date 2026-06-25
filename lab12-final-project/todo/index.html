@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
+        h1 { color: #2c3e50; }
+        input { padding: 12px; width: 350px; font-size: 16px; }
+        button { padding: 12px 20px; font-size: 16px; background: #3498db; color: white; border: none; cursor: pointer; }
+        ul { list-style: none; padding: 0; }
+        li { background: white; padding: 12px; margin: 8px 0; border-radius: 6px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <h1>📋 Todo Application (Lab 12)</h1>
+    <input type="text" id="taskInput" placeholder="输入新任务...">
+    <button onclick="addTask()">添加任务</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                ${text}
+                <button onclick="this.parentElement.remove()" style="background:#e74c3c;">删除</button>
+            `;
+            document.getElementById('taskList').appendChild(li);
+            input.value = '';
+        }
+    </script>
+</body>
+</html>
